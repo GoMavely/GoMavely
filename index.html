@@ -1,1 +1,258 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoMavely - Creator Affiliate Network</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f7fb;color:#182033}
+header{background:#111827;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;color:#56e0b2}
+button{cursor:pointer;border:0;border-radius:9px;padding:12px 18px;font-weight:bold}
+.primary{background:#12b886;color:white}
+.dark{background:#243047;color:white}
+.outline{background:white;border:1px solid #ddd;color:#222}
+.hero{background:linear-gradient(120deg,#111827,#173e55);color:white;padding:65px 7%;text-align:center}
+.hero h1{font-size:38px;margin-bottom:15px}
+.hero p{color:#d5e5ee;margin-bottom:25px;line-height:1.6}
+.container{max-width:1100px;margin:30px auto;padding:0 18px}
+.card{background:white;border-radius:13px;padding:22px;margin-bottom:18px;box-shadow:0 3px 15px #1720330b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin:22px 0}
+.stat{background:white;padding:22px;border-radius:12px}
+.stat small{color:#718096}
+.stat h2{margin-top:12px;color:#12a77c}
+input,select{width:100%;padding:13px;margin:9px 0 17px;border:1px solid #dce1e8;border-radius:8px;font-size:15px}
+label{font-size:14px;font-weight:bold}
+.auth{max-width:440px;margin:35px auto}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+nav button{background:white;border:1px solid #ddd}
+nav button.active{background:#111827;color:white}
+.section{display:none}
+.section.active{display:block}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:13px;border-bottom:1px solid #eee;font-size:14px}
+.tag{background:#d9f8ec;color:#087c58;padding:5px 9px;border-radius:20px;font-size:12px}
+footer{text-align:center;background:#111827;color:white;padding:30px;margin-top:50px}
+a{color:#12a77c}
+.hidden{display:none!important}
+.menu{display:flex;gap:10px;align-items:center}
+@media(max-width:600px){.hero h1{font-size:29px}header{padding:15px}.logo{font-size:21px}.menu button{padding:9px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">GoMavely</div>
+<div class="menu">
+<button class="outline" onclick="showAuth('login')">Login</button>
+<button class="primary" onclick="showAuth('signup')">Join Now</button>
+</div>
+</header>
+
+<div id="home">
+<section class="hero">
+<h1>Grow Your Influence. Earn More.</h1>
+<p>Welcome to GoMavely, an international creator affiliate network.<br>Discover deals, share products and grow your business.</p>
+<button class="primary" onclick="showAuth('signup')">Become a Creator →</button>
+</section>
+<div class="container">
+<div class="grid">
+<div class="card"><h2>For Creators</h2><p>Build your affiliate business.</p></div>
+<div class="card"><h2>Smart Dashboard</h2><p>Manage your creator activity.</p></div>
+<div class="card"><h2>Find Deals</h2><p>Discover products to promote.</p></div>
+</div>
+<div class="card">
+<h2>How GoMavely Works</h2><br>
+<p>01. Create your creator account.</p><br>
+<p>02. Get approved by the admin.</p><br>
+<p>03. Discover affiliate products.</p><br>
+<p>04. Generate tracking links when affiliate integration is enabled.</p><br>
+<p>05. Monitor verified clicks and earnings.</p>
+</div>
+</div>
+</div>
+
+<div id="auth" class="container hidden">
+<div class="card auth">
+<h2 id="authTitle">Create Account</h2><br>
+<form id="authForm">
+<div id="nameField">
+<label>Full Name</label>
+<input id="name" placeholder="Your full name">
+</div>
+<label>Email Address</label>
+<input id="email" type="email" required placeholder="you@example.com">
+<label>Password</label>
+<input id="password" type="password" required minlength="6" placeholder="Minimum 6 characters">
+<button class="primary" style="width:100%" id="authButton">Create Account</button>
+</form>
+<p id="switchText" style="margin-top:20px">Already registered? <a href="#" onclick="showAuth('login')">Login</a></p>
+<button class="outline" style="width:100%;margin-top:15px" onclick="goHome()">Back to Home</button>
+</div>
+</div>
+
+<div id="dashboard" class="container hidden">
+<h2>Creator Dashboard</h2>
+<p>Welcome, <b id="userName"></b>!</p>
+<br>
+<nav>
+<button class="active" onclick="tab('overview',this)">Dashboard</button>
+<button onclick="tab('deals',this)">Find Deals</button>
+<button onclick="tab('links',this)">Link Generator</button>
+<button onclick="tab('earnings',this)">Earnings</button>
+<button onclick="tab('profile',this)">Profile</button>
+<button onclick="logout()">Logout</button>
+</nav>
+
+<div id="overview" class="section active">
+<div class="grid">
+<div class="stat"><small>Total Clicks</small><h2 id="clicks">0</h2></div>
+<div class="stat"><small>Total Sales</small><h2>0</h2></div>
+<div class="stat"><small>Commission</small><h2>$0.00</h2></div>
+<div class="stat"><small>Account Status</small><h2 style="font-size:17px">Pending</h2></div>
+</div>
+<div class="card"><h3>Creator Account</h3><br><p>Your account is waiting for admin approval.</p></div>
+</div>
+
+<div id="deals" class="section">
+<div class="card">
+<h2>Find Deals</h2><br>
+<p>Discover products to promote.</p><br>
+<label>Product Search</label>
+<input id="productSearch" placeholder="Search Walmart products...">
+<button class="primary" onclick="searchDeals()">Search</button>
+<p id="searchMessage" style="margin-top:15px">Connect an approved affiliate product feed to display live deals.</p>
+</div>
+</div>
+
+<div id="links" class="section">
+<div class="card">
+<h2>Affiliate Link Generator</h2><br>
+<label>Product URL</label>
+<input id="productUrl" type="url" placeholder="https://www.walmart.com/...">
+<button class="primary" onclick="generateLink()">Generate Link</button>
+<div id="linkResult" style="margin-top:20px"></div>
+</div>
+</div>
+
+<div id="earnings" class="section">
+<div class="card">
+<h2>My Earnings</h2><br>
+<table>
+<tr><th>Type</th><th>Amount</th><th>Status</th></tr>
+<tr><td>Commission</td><td>$0.00</td><td>Pending</td></tr>
+</table>
+<br><p>Verified affiliate network reporting will be connected through the backend.</p>
+</div>
+</div>
+
+<div id="profile" class="section">
+<div class="card">
+<h2>My Profile</h2><br>
+<p id="profileEmail"></p><br>
+<p>Account type: Creator</p><br>
+<p>Approval: Pending</p>
+</div>
+</div>
+</div>
+
+<div id="admin" class="container hidden">
+<h2>Admin Dashboard</h2><br>
+<nav>
+<button class="active" onclick="adminTab('creators',this)">Creators</button>
+<button onclick="adminTab('settings',this)">Settings</button>
+<button onclick="logout()">Logout</button>
+</nav>
+<div id="creators" class="section active">
+<div class="card">
+<h3>Creator Applications</h3><br>
+<div id="creatorList"></div>
+</div>
+</div>
+<div id="settings" class="section">
+<div class="card">
+<h3>Platform Settings</h3><br>
+<p>GoMavely Affiliate Network</p><br>
+<p>Payment gateway: Not connected</p><br>
+<p>Affiliate API: Not connected</p><br>
+<p>Creator approval: Manual</p>
+</div>
+</div>
+</div>
+
+<footer>
+<h2>GoMavely</h2><br>
+<p>International Creator Affiliate Network</p><br>
+<p><a href="#" onclick="legal('About')">About</a> | <a href="#" onclick="legal('Terms')">Terms</a> | <a href="#" onclick="legal('Privacy')">Privacy</a> | <a href="#" onclick="legal('Contact')">Contact</a></p>
+<p style="margin-top:20px">© 2026 GoMavely. All rights reserved.</p>
+</footer>
+
+<script>
+let users=JSON.parse(localStorage.getItem('gm_users')||'[]');
+let current=null;
+let mode='signup';
+
+function save(){localStorage.setItem('gm_users',JSON.stringify(users))}
+function show(id){['home','auth','dashboard','admin'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden')}
+function goHome(){show('home')}
+function showAuth(type){
+mode=type;show('auth');
+document.getElementById('authTitle').textContent=type==='signup'?'Create Creator Account':'Creator Login';
+document.getElementById('authButton').textContent=type==='signup'?'Create Account':'Login';
+document.getElementById('nameField').classList.toggle('hidden',type==='login');
+document.getElementById('switchText').innerHTML=type==='signup'?'Already registered? <a href="#" onclick="showAuth(\'login\')">Login</a>':'New creator? <a href="#" onclick="showAuth(\'signup\')">Sign Up</a>';
+}
+document.getElementById('authForm').onsubmit=function(e){
+e.preventDefault();
+let email=document.getElementById('email').value.toLowerCase();
+let password=document.getElementById('password').value;
+if(mode==='signup'){
+if(users.some(u=>u.email===email)){alert('Email already registered');return}
+let user={name:document.getElementById('name').value,email,password,status:'Pending'};
+users.push(user);save();current=user;openDashboard();
+}else{
+let user=users.find(u=>u.email===email&&u.password===password);
+if(!user){alert('Incorrect email or password');return}
+current=user;openDashboard();
+}
+};
+function openDashboard(){
+if(current.email==='admin@gomavely.com'){show('admin');renderCreators();return}
+show('dashboard');
+document.getElementById('userName').textContent=current.name;
+document.getElementById('profileEmail').textContent=current.email;
+}
+function tab(id,btn){
+document.querySelectorAll('#dashboard .section').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('#dashboard nav button').forEach(x=>x.classList.remove('active'));
+btn.classList.add('active');
+}
+function adminTab(id,btn){
+document.querySelectorAll('#admin .section').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('#admin nav button').forEach(x=>x.classList.remove('active'));
+btn.classList.add('active');
+}
+function renderCreators(){
+let list=document.getElementById('creatorList');
+if(!users.length){list.textContent='No creator applications yet.';return}
+list.innerHTML=users.map((u,i)=>`<div class="card"><b>${escapeText(u.name)}</b><p>${escapeText(u.email)}</p><br><span class="tag">${u.status}</span><br><br><button class="primary" onclick="approve(${i})">Approve</button> <button class="outline" onclick="reject(${i})">Reject</button></div>`).join('');
+}
+function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function approve(i){users[i].status='Approved';save();renderCreators()}
+function reject(i){users[i].status='Rejected';save();renderCreators()}
+function generateLink(){
+let url=document.getElementById('productUrl').value;
+if(!url.startsWith('https://')){alert('Enter a valid HTTPS product URL');return}
+document.getElementById('linkResult').innerHTML='<p>Demo only: a real affiliate tracking link requires an approved affiliate network API.</p><br><a href="'+url.replace(/"/g,'&quot;')+'" target="_blank" rel="noopener">Open product URL</a>';
+}
+function searchDeals(){document.getElementById('searchMessage').textContent='Live product search will be available after affiliate API integration.'}
+function legal(page){alert(page+' page content will be added in the next version.')}
+function logout(){current=null;show('home')}
+</script>
+</body>
+  </html>
+
