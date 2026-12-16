@@ -1,1 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoMavely | Admin Dashboard</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#718096;--line:#e7ebf2;--brand:#6758e8;--green:#159b69;--red:#d84b5b;--amber:#c78316}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Inter,system-ui,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:9px 13px;font-weight:650}
+.layout{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{background:#17172b;color:#fff;padding:24px 16px}.brand{font-size:22px;font-weight:850;margin:4px 10px 30px}.brand span{color:#a69cff}.nav{display:grid;gap:7px}.nav button{background:transparent;color:#c9c9da;text-align:left;padding:12px}.nav button.active,.nav button:hover{background:#302e50;color:#fff}.side small{display:block;color:#9999b4;margin:28px 10px 8px}
+main{padding:26px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.top h1{font-size:25px;margin:0}.muted{color:var(--muted)}.pill{font-size:11px;background:#fff1d8;color:#96620c;border-radius:20px;padding:6px 9px;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px}.card .label{color:var(--muted);font-weight:600}.card .num{font-size:27px;font-weight:800;margin-top:9px}.card .hint{font-size:12px;color:var(--muted);margin-top:4px}
+.panel{margin-bottom:18px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.panel h2{font-size:17px;margin:0}.tools{display:flex;gap:8px;flex-wrap:wrap}.tools input,.tools select,.field input,.field select{border:1px solid var(--line);border-radius:9px;padding:10px;background:#fff;min-width:150px}
+table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}td{font-size:13px}.status{display:inline-block;border-radius:20px;padding:5px 8px;font-size:11px;font-weight:750;background:#edf0f6;color:#606b7d}.status.Approved,.status.Paid{background:#e3f7ef;color:#128052}.status.Pending{background:#fff4dd;color:#98630c}.status.Rejected,.status.Cancelled{background:#ffeaed;color:#bd394b}.status.Suspended{background:#eeeaff;color:#6552bd}
+.action{padding:7px 9px;margin:2px;font-size:11px;background:#f0efff;color:#5143c7}.action.danger{background:#ffedef;color:#bf394a}.action.good{background:#e5f7ef;color:#128052}
+.primary{background:var(--brand);color:white}.secondary{background:#eef0f6;color:#364056}.dangerbtn{background:#ffedef;color:#bd394b}
+.page{display:none}.page.active{display:block}.empty{text-align:center;padding:35px;color:var(--muted)}
+.modal{display:none;position:fixed;inset:0;background:#10132688;align-items:center;justify-content:center;padding:16px;z-index:5}.modal.show{display:flex}.dialog{background:#fff;border-radius:16px;padding:22px;width:min(520px,100%);max-height:90vh;overflow:auto}.dialog h2{margin-top:0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field select{width:100%}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.note{background:#fff8e8;border:1px solid #f2dfb3;color:#805b15;padding:12px 14px;border-radius:10px;margin-bottom:18px;line-height:1.5}
+.mobilemenu{display:none}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.side{padding:12px}.brand{margin:5px 8px 12px}.nav{grid-template-columns:repeat(3,1fr)}.nav button{text-align:center;padding:9px 5px;font-size:12px}.side small{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:16px}.tablewrap{overflow-x:auto}}
+@media(max-width:520px){.cards{grid-template-columns:1fr 1fr;gap:8px}.card{padding:12px}.card .num{font-size:22px}.top h1{font-size:20px}.formgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="side">
+  <div class="brand">Go<span>Mavely</span></div>
+  <div class="nav">
+    <button class="active" data-page="overview">▦ Overview</button>
+    <button data-page="creators">♙ Creators</button>
+    <button data-page="payouts">＄ Payouts</button>
+    <button data-page="reports">▤ Reports</button>
+    <button data-page="settings">⚙ Settings</button>
+  </div>
+  <small>ADMIN CONTROL CENTER</small>
+</aside>
+<main>
+  <div class="top"><div><h1 id="pageTitle">Overview</h1><div class="muted">GoMavely creator affiliate network</div></div><span class="pill">DEMO MODE</span></div>
+  <div class="note"><b>Important:</b> This first version saves demo records in this browser only. It does not yet connect to a shared database, track real clicks/sales, or transfer money. Connect Supabase + secure admin login before using real creator accounts or payouts.</div>
 
+  <section class="page active" id="overview">
+    <div class="cards">
+      <div class="card"><div class="label">Total creators</div><div class="num" id="totalCreators">0</div><div class="hint">All creator accounts</div></div>
+      <div class="card"><div class="label">Pending approvals</div><div class="num" id="pendingCreators">0</div><div class="hint">Need admin review</div></div>
+      <div class="card"><div class="label">Total clicks</div><div class="num" id="totalClicks">0</div><div class="hint">Manually entered demo data</div></div>
+      <div class="card"><div class="label">Total sales</div><div class="num" id="totalSales">0</div><div class="hint">Manually entered demo data</div></div>
+      <div class="card"><div class="label">Total earnings</div><div class="num" id="totalEarnings">$0.00</div><div class="hint">Creator earnings entered</div></div>
+      <div class="card"><div class="label">Pending payouts</div><div class="num" id="pendingPayouts">$0.00</div><div class="hint">Approved/unpaid requests</div></div>
+      <div class="card"><div class="label">Paid out</div><div class="num" id="paidPayouts">$0.00</div><div class="hint">Marked paid in this demo</div></div>
+      <div class="card"><div class="label">Active creators</div><div class="num" id="activeCreators">0</div><div class="hint">Approved accounts</div></div>
+    </div>
+    <div class="panel"><div class="panel-head"><h2>Recent creators</h2><button class="secondary" onclick="showPage('creators')">View all</button></div><div class="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Clicks</th><th>Sales</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
+  </section>
+
+  <section class="page" id="creators">
+    <div class="panel"><div class="panel-head"><h2>Creator management</h2><div class="tools"><input id="creatorSearch" placeholder="Search name or email" oninput="renderCreators()"><select id="statusFilter" onchange="renderCreators()"><option value="All">All statuses</option><option>Pending</option><option>Approved</option><option>Rejected</option><option>Suspended</option><option>Cancelled</option></select><button class="primary" onclick="openCreator()">+ Add creator</button></div></div>
+      <div class="tablewrap"><table><thead><tr><th>Creator</th><th>Email</th><th>Status</th><th>Clicks</th><th>Sales</th><th>Earnings</th><th>Actions</th></tr></thead><tbody id="creatorRows"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="page" id="payouts">
+    <div class="panel"><div class="panel-head"><h2>Payout requests</h2><button class="primary" onclick="openPayout()">+ Add payout request</button></div>
+      <div class="tablewrap"><table><thead><tr><th>Creator</th><th>Amount</th><th>Method / reference</th><th>Status</th><th>Requested</th><th>Actions</th></tr></thead><tbody id="payoutRows"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="page" id="reports">
+    <div class="panel"><div class="panel-head"><h2>Creator performance</h2><button class="secondary" onclick="exportCSV()">Export CSV</button></div>
+      <div class="tablewrap"><table><thead><tr><th>Creator</th><th>Clicks</th><th>Sales</th><th>Earnings</th><th>Conversion</th></tr></thead><tbody id="reportRows"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="page" id="settings">
+    <div class="panel"><h2>Admin settings</h2><p class="muted">Demo dashboard settings. Secure authentication and database configuration are not included in this static file.</p><p><b>Currency:</b> USD</p><p><b>Storage:</b> This browser's local storage</p><button class="dangerbtn" onclick="resetDemo()">Reset all demo data</button></div>
+    <div class="panel"><h2>Before going live</h2><ul><li>Create Supabase tables for creators, clicks, sales and payouts.</li><li>Enable Row Level Security (RLS) and restrict admin actions to verified admin users.</li><li>Never put a Supabase service-role key in this HTML file.</li><li>Verify payout details and pay creators through a real payment provider; this dashboard does not send money.</li></ul></div>
+  </section>
+</main>
+</div>
+
+<div class="modal" id="creatorModal"><div class="dialog"><h2 id="creatorModalTitle">Add creator</h2><form id="creatorForm"><input type="hidden" id="creatorId"><div class="formgrid">
+<div class="field"><label>Full name</label><input id="cName" required></div><div class="field"><label>Email</label><input id="cEmail" type="email" required></div>
+<div class="field"><label>Account status</label><select id="cStatus"><option>Pending</option><option>Approved</option><option>Rejected</option><option>Suspended</option><option>Cancelled</option></select></div><div class="field"><label>Clicks</label><input id="cClicks" type="number" min="0" value="0"></div>
+<div class="field"><label>Sales</label><input id="cSales" type="number" min="0" value="0"></div><div class="field"><label>Total earnings (USD)</label><input id="cEarnings" type="number" min="0" step="0.01" value="0"></div>
+</div><div class="dialog-actions"><button type="button" class="secondary" onclick="closeModal('creatorModal')">Cancel</button><button class="primary">Save creator</button></div></form></div></div>
+
+<div class="modal" id="payoutModal"><div class="dialog"><h2>Add payout request</h2><form id="payoutForm"><div class="formgrid">
+<div class="field"><label>Creator</label><select id="pCreator" required></select></div><div class="field"><label>Amount (USD)</label><input id="pAmount" type="number" min="0.01" step="0.01" required></div>
+<div class="field"><label>Payment method / reference</label><input id="pMethod" placeholder="PayPal / Payoneer / bank reference"></div><div class="field"><label>Status</label><select id="pStatus"><option>Pending</option><option>Approved</option><option>Rejected</option><option>Paid</option></select></div>
+</div><div class="dialog-actions"><button type="button" class="secondary" onclick="closeModal('payoutModal')">Cancel</button><button class="primary">Save request</button></div></form></div></div>
+
+<script>
+const KEY='gomavely_admin_demo_v1';
+let db=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{creators:[],payouts:[]}}catch(e){return{creators:[],payouts:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function money(n){return '$'+Number(n||0).toFixed(2)}
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('pageTitle').textContent={overview:'Overview',creators:'Creators',payouts:'Payouts',reports:'Reports',settings:'Settings'}[id];renderAll()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function status(s){return `<span class="status ${esc(s)}">${esc(s)}</span>`}
+function renderOverview(){
+ const c=db.creators,p=db.payouts;
+ document.getElementById('totalCreators').textContent=c.length;
+ document.getElementById('pendingCreators').textContent=c.filter(x=>x.status==='Pending').length;
+ document.getElementById('totalClicks').textContent=c.reduce((a,x)=>a+Number(x.clicks||0),0).toLocaleString();
+ document.getElementById('totalSales').textContent=c.reduce((a,x)=>a+Number(x.sales||0),0).toLocaleString();
+ document.getElementById('totalEarnings').textContent=money(c.reduce((a,x)=>a+Number(x.earnings||0),0));
+ document.getElementById('pendingPayouts').textContent=money(p.filter(x=>['Pending','Approved'].includes(x.status)).reduce((a,x)=>a+Number(x.amount||0),0));
+ document.getElementById('paidPayouts').textContent=money(p.filter(x=>x.status==='Paid').reduce((a,x)=>a+Number(x.amount||0),0));
+ document.getElementById('activeCreators').textContent=c.filter(x=>x.status==='Approved').length;
+ document.getElementById('recentRows').innerHTML=c.slice(-5).reverse().map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${status(x.status)}</td><td>${Number(x.clicks||0)}</td><td>${Number(x.sales||0)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">No creators added yet.</td></tr>';
+}
+function renderCreators(){
+ const q=(document.getElementById('creatorSearch')?.value||'').toLowerCase(),f=document.getElementById('statusFilter')?.value||'All';
+ const rows=db.creators.filter(x=>(f==='All'||x.status===f)&&(`${x.name} ${x.email}`.toLowerCase().includes(q)));
+ document.getElementById('creatorRows').innerHTML=rows.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.email)}</td><td>${status(x.status)}</td><td>${Number(x.clicks||0)}</td><td>${Number(x.sales||0)}</td><td>${money(x.earnings)}</td><td>
+ <button class="action good" onclick="setCreatorStatus('${x.id}','Approved')">Approve</button><button class="action" onclick="setCreatorStatus('${x.id}','Rejected')">Reject</button><button class="action" onclick="setCreatorStatus('${x.id}','Suspended')">Suspend</button><button class="action danger" onclick="setCreatorStatus('${x.id}','Cancelled')">Cancel</button><button class="action" onclick="editCreator('${x.id}')">Edit</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">No matching creators.</td></tr>';
+}
+function renderPayouts(){
+ document.getElementById('payoutRows').innerHTML=db.payouts.map(x=>`<tr><td>${esc(db.creators.find(c=>c.id===x.creatorId)?.name||'Creator removed')}</td><td>${money(x.amount)}</td><td>${esc(x.method||'—')}</td><td>${status(x.status)}</td><td>${esc(x.date)}</td><td><button class="action good" onclick="setPayoutStatus('${x.id}','Approved')">Approve</button><button class="action" onclick="setPayoutStatus('${x.id}','Paid')">Mark paid</button><button class="action danger" onclick="setPayoutStatus('${x.id}','Rejected')">Reject</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">No payout requests yet.</td></tr>';
+}
+function renderReports(){
+ document.getElementById('reportRows').innerHTML=db.creators.map(x=>`<tr><td>${esc(x.name)}</td><td>${Number(x.clicks||0)}</td><td>${Number(x.sales||0)}</td><td>${money(x.earnings)}</td><td>${Number(x.clicks)>0?(100*Number(x.sales||0)/Number(x.clicks)).toFixed(2)+'%':'0.00%'}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">No report data yet.</td></tr>';
+}
+function renderAll(){renderOverview();renderCreators();renderPayouts();renderReports()}
+function openCreator(){document.getElementById('creatorForm').reset();document.getElementById('creatorId').value='';document.getElementById('creatorModalTitle').textContent='Add creator';document.getElementById('cClicks').value=0;document.getElementById('cSales').value=0;document.getElementById('cEarnings').value=0;document.getElementById('creatorModal').classList.add('show')}
+function editCreator(id){const x=db.creators.find(c=>c.id===id);if(!x)return;document.getElementById('creatorId').value=x.id;document.getElementById('cName').value=x.name;document.getElementById('cEmail').value=x.email;document.getElementById('cStatus').value=x.status;document.getElementById('cClicks').value=x.clicks;document.getElementById('cSales').value=x.sales;document.getElementById('cEarnings').value=x.earnings;document.getElementById('creatorModalTitle').textContent='Edit creator';document.getElementById('creatorModal').classList.add('show')}
+document.getElementById('creatorForm').addEventListener('submit',e=>{e.preventDefault();const id=document.getElementById('creatorId').value;const item={id:id||crypto.randomUUID(),name:document.getElementById('cName').value.trim(),email:document.getElementById('cEmail').value.trim(),status:document.getElementById('cStatus').value,clicks:Number(document.getElementById('cClicks').value||0),sales:Number(document.getElementById('cSales').value||0),earnings:Number(document.getElementById('cEarnings').value||0)};if(id)db.creators=db.creators.map(x=>x.id===id?item:x);else db.creators.push(item);closeModal('creatorModal');save()});
+function setCreatorStatus(id,s){const x=db.creators.find(c=>c.id===id);if(x){x.status=s;save()}}
+function openPayout(){const sel=document.getElementById('pCreator');sel.innerHTML=db.creators.map(x=>`<option value="${x.id}">${esc(x.name)} (${esc(x.email)})</option>`).join('');if(!db.creators.length){alert('Please add a creator first.');return}document.getElementById('payoutForm').reset();document.getElementById('payoutModal').classList.add('show')}
+document.getElementById('payoutForm').addEventListener('submit',e=>{e.preventDefault();db.payouts.push({id:crypto.randomUUID(),creatorId:document.getElementById('pCreator').value,amount:Number(document.getElementById('pAmount').value),method:document.getElementById('pMethod').value.trim(),status:document.getElementById('pStatus').value,date:new Date().toLocaleDateString()});closeModal('payoutModal');save()});
+function setPayoutStatus(id,s){const x=db.payouts.find(p=>p.id===id);if(x){if(s==='Paid'&&!confirm('Confirm that this payout was actually sent outside this dashboard?'))return;x.status=s;save()}}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function resetDemo(){if(confirm('Delete all creator and payout demo data saved in this browser?')){db={creators:[],payouts:[]};save()}}
+function exportCSV(){const rows=[['Name','Email','Status','Clicks','Sales','Earnings'],...db.creators.map(x=>[x.name,x.email,x.status,x.clicks,x.sales,x.earnings])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='gomavely-creators.csv';a.click();URL.revokeObjectURL(a.href)}
+renderAll();
+</script>
+</body>
+</html>
